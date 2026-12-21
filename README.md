@@ -1,4 +1,4 @@
-# Plugin de Autenticação de TOTOVS RM com Moodle
+# Plugin de Autenticação de TOTVS RM com Moodle
 
 Este projeto é um plugin para Moodle que permite a autenticação de usuários através do **[TOTVS Business Connect (TBC)](https://centraldeatendimento.totvs.com/hc/pt-br/articles/360058761593-Cross-Segmentos-Backoffice-RM-Integra%C3%A7%C3%A3o-API-Como-s%C3%A3o-utilizados-as-Autentica%C3%A7%C3%B5es-Basic-e-Bearer-Token)** ou através do **[GetKeySession](https://tdn.totvs.com/pages/releaseview.action?pageId=284880256)**, integrando diretamente a plataforma educacional **Moodle** com o ecossistema **TOTVS RM Educacional**.
 
@@ -16,7 +16,7 @@ Com ele, é possível realizar **Single Sign-On (SSO)** de forma segura e automa
 
 1. Baixe ou clone este repositório na pasta `auth/` do seu Moodle:
    ```bash
-   git clone https://github.com/milrak/tbc-plugin-moodle.git auth/rm
+   git clone https://github.com/milrak/auth-rm-for-moodle.git auth/rm
 2. Acesse a administração do Moodle e conclua a instalação do plugin.
 3. Configure as credenciais do TOTVS Business Connect no painel de configurações.
 4. Configure se será possível autenticar via token do portal educacional.
