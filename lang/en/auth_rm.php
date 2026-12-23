@@ -25,6 +25,11 @@
 $string['pluginname'] = 'Autenticador RM';
 $string['description'] = 'Plugin de Integração RM TOTVS com Moodle';
 
+$string['connection_header'] = 'Conexão com o RM/TBC';
+$string['users_header'] = 'Configurações de usuários';
+$string['sso_header'] = 'Login via SSO/GetSession';
+$string['security_header'] = 'Segurança';
+
 $string['host_tbc'] = 'Host TBC';
 $string['host_tbc_description'] = 'Para mais informações consulte:<br><a target="_blank" href="https://centraldeatendimento.totvs.com/hc/pt-br/articles/360058761593-Cross-Segmentos-Backoffice-RM-Integra%C3%A7%C3%A3o-API-Como-s%C3%A3o-utilizados-as-Autentica%C3%A7%C3%B5es-Basic-e-Bearer-Token">RM - Integração - API - Como são utilizados as Autenticações Basic e Bearer Token</a><br><a target="_blank" href="https://tdn.totvs.com/pages/releaseview.action?pageId=419548959">API Perfil do Usuário</a>';
 $string['host_tbc_default'] = 'http://<host>:<port>';

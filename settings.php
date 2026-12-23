@@ -26,32 +26,35 @@ defined('MOODLE_INTERNAL') || die;
 
 if ($ADMIN->fulltree) {
 
-    $settings->add(new admin_setting_heading('auth_rm/pluginname', '',new lang_string('description', 'auth_rm')));
+    $settings->add(new admin_setting_heading('auth_rm/pluginname', '', get_string('description', 'auth_rm')));
 
-    $settings->add(new admin_setting_configtext('auth_rm/host_rm',
-        new lang_string('host_tbc', 'auth_rm'),
-        new lang_string('host_tbc_description', 'auth_rm'),
-        new lang_string('host_tbc_default', 'auth_rm'),
-        PARAM_RAW)
+    $settings->add(new admin_setting_heading('auth_rm/connection_header', get_string('connection_header', 'auth_rm'),''));
+
+    $settings->add(
+        new admin_setting_configtext(
+            'auth_rm/host_rm',
+            new lang_string('host_tbc', 'auth_rm'),
+            new lang_string('host_tbc_description', 'auth_rm'),
+            new lang_string('host_tbc_default', 'auth_rm'),
+            PARAM_RAW
+        )
     );
+
+    $settings->add(new admin_setting_heading('auth_rm/users_header', get_string('users_header', 'auth_rm'),''));
 
     $yesno = array(
         new lang_string('no'),
         new lang_string('yes'),
     );
 
-    $settings->add(new admin_setting_configselect('auth_rm/createuserdefault',
-        new lang_string('createuserdefault', 'auth_rm'),
-        new lang_string('createuserdefault_description', 'auth_rm'),
-        0,
-        $yesno)
-    );
-
-    $settings->add(new admin_setting_configselect('auth_rm/updateuserdefault',
-        new lang_string('updateuserdefault', 'auth_rm'),
-        new lang_string('updateuserdefault_description', 'auth_rm'),
-        0,
-        $yesno)
+    $settings->add(
+        new admin_setting_configtext(
+            'auth_rm/mesageusernotfoud',
+            new lang_string('mesageusernotfoud', 'auth_rm'),
+            new lang_string('mesageusernotfoud_description', 'auth_rm'),
+            '',
+            PARAM_RAW
+        )
     );
 
     $settings->add(new admin_setting_configcheckbox(
@@ -61,42 +64,68 @@ if ($ADMIN->fulltree) {
         0
     ));
 
-    $settings->add(new admin_setting_configtext('auth_rm/mesageusernotfoud',
-        new lang_string('mesageusernotfoud', 'auth_rm'),
-        new lang_string('mesageusernotfoud_description', 'auth_rm'),
-        '',
-        PARAM_RAW)
+    $settings->add(
+        new admin_setting_configselect(
+            'auth_rm/createuserdefault',
+            new lang_string('createuserdefault', 'auth_rm'),
+            new lang_string('createuserdefault_description', 'auth_rm'),
+            0,
+            $yesno
+        )
     );
 
-    $settings->add(new admin_setting_configselect('auth_rm/allowlogingetsession',
-        new lang_string('allowlogingetsession', 'auth_rm'),
-        new lang_string('allowlogingetsession_description', 'auth_rm'),
-        0,
-        $yesno)
+    $settings->add(
+        new admin_setting_configselect(
+            'auth_rm/updateuserdefault',
+            new lang_string('updateuserdefault', 'auth_rm'),
+            new lang_string('updateuserdefault_description', 'auth_rm'),
+            0,
+            $yesno
+        )
     );
 
-    $settings->add(new admin_setting_configtext('auth_rm/variablekey',
-        new lang_string('variablekey', 'auth_rm'),
-        new lang_string('variablekey_description', 'auth_rm'),
-        new lang_string('variablekey_default', 'auth_rm'),
-        PARAM_ALPHANUMEXT)
+    $settings->add(new admin_setting_heading('auth_rm/sso_header', get_string('sso_header', 'auth_rm'),''));
+
+    $settings->add(
+        new admin_setting_configselect(
+            'auth_rm/allowlogingetsession',
+            new lang_string('allowlogingetsession', 'auth_rm'),
+            new lang_string('allowlogingetsession_description', 'auth_rm'),
+            0,
+            $yesno
+        )
     );
 
-    $settings->add(new admin_setting_configtext('auth_rm/allowed_origin',
+    $settings->add(
+        new admin_setting_configtext(
+            'auth_rm/variablekey',
+            new lang_string('variablekey', 'auth_rm'),
+            new lang_string('variablekey_description', 'auth_rm'),
+            new lang_string('variablekey_default', 'auth_rm'),
+            PARAM_ALPHANUMEXT
+        )
+    );
+
+    $settings->add(new admin_setting_configtext(
+        'auth_rm/allowed_origin',
         new lang_string('allowedorigin', 'auth_rm'),
         new lang_string('allowedorigin_description', 'auth_rm'),
         '',
         PARAM_URL
     ));
 
-    $settings->add(new admin_setting_configtext('auth_rm/urlgetsession',
+    $settings->add(new admin_setting_configtext(
+        'auth_rm/urlgetsession',
         new lang_string('urlgetsession', 'auth_rm'),
         new lang_string('urlgetsession_description', 'auth_rm'),
         '',
         PARAM_URL
     ));
 
-    $settings->add(new admin_setting_configtext('auth_rm/ratelimitgetsession',
+    $settings->add(new admin_setting_heading('auth_rm/security_header', get_string('security_header', 'auth_rm'),''));
+
+    $settings->add(new admin_setting_configtext(
+        'auth_rm/ratelimitgetsession',
         get_string('ratelimitgetsession', 'auth_rm'),
         get_string('ratelimitgetsession_description', 'auth_rm'),
         5,
@@ -109,4 +138,16 @@ if ($ADMIN->fulltree) {
         get_string('blockadminsso_description', 'auth_rm'),
         1
     ));
+
+    $authplugin = get_auth_plugin('rm');
+
+    display_auth_lock_options(
+        $settings,
+        $authplugin->authtype,
+        $authplugin->userfields,
+        get_string('auth_fieldlocks_help', 'auth'),
+        false,
+        false
+    );
+    
 }
