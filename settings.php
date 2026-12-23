@@ -147,7 +147,8 @@ if ($ADMIN->fulltree) {
         $authplugin->userfields,
         get_string('auth_fieldlocks_help', 'auth'),
         false,
-        false
+        false,
+        $authplugin->get_custom_user_profile_fields()
     );
     
 }
