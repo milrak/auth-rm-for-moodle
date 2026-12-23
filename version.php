@@ -24,8 +24,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2025101302;
-$plugin->requires  = 2022112800;    // Moodle 4.1.0+
+$plugin->version   = 2026122300;
+$plugin->requires  = 2022112800;
+$plugin->supported = [401, 405];  // Suporta 4.1 até 4.5
 $plugin->component = 'auth_rm'; 
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '2.0.0';
+$plugin->release   = '2.0.1';
